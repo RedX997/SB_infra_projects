@@ -1,9 +1,18 @@
 const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 const reveals = document.querySelectorAll(".reveal");
 
+// Add stagger delays to children of grids automatically
+document.querySelectorAll('.projects-grid, .packages-grid, .stats-container, .glass-grid').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    if (!child.style.getPropertyValue('--i')) {
+      child.style.setProperty('--i', i);
+    }
+  });
+});
+
 const observerOptions = {
-  threshold: 0.12,
-  rootMargin: "0px 0px -80px 0px"
+  threshold: 0.15,
+  rootMargin: "0px 0px -50px 0px"
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -12,7 +21,7 @@ const observer = new IntersectionObserver((entries) => {
 
     entry.target.classList.add("active");
 
-    // One-time animations (line draw, etc.)
+    // Special case for roadmap SVG drawing
     if (!prefersReduced && entry.target.classList.contains("roadmap")) {
       entry.target.classList.add("draw");
     }

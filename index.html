@@ -8,6 +8,7 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/carousel.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,6 +16,14 @@
 <body>
 
   <header class="hero">
+    <!-- Video Background -->
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="assets/videos/hero-background.mp4" type="video/mp4">
+      <source src="assets/videos/hero-background.webm" type="video/webm">
+      <!-- Fallback for browsers that don't support video -->
+    </video>
+    <div class="hero-overlay"></div>
+
     <nav class="navbar">
       <img src="assets/images/logo.png" class="logo" alt="SB Infra Projects">
       <div class="nav-links">
@@ -30,7 +39,7 @@
     <div class="hero-content">
       <div class="hero-text">
         <p class="kicker">SB Infra Projects</p>
-        <h1>Plan. Build. Track. Move In.</h1>
+        <h1 id="hero-title">Plan. Build. Track. Move In.</h1>
         <p class="hero-subtitle">Premium, transparent construction — with real-time updates and quality checks at every
           milestone.</p>
         <div class="hero-actions">
@@ -50,6 +59,15 @@
           <p>We’ll call you within 20 minutes.</p>
         </div>
         <form class="consultation-form" id="heroForm">
+          <div class="form-group">
+            <input type="text" placeholder="Full Name*" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email Address*" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Phone Number*" required>
+          </div>
           <div class="form-group">
             <select required>
               <option value="">Select City</option>
@@ -124,7 +142,7 @@
 
       <ol class="roadmap-phases">
         <li class="phase" style="--i:0">
-          <div class="phase-card">
+          <div class="phase-card" data-phase="01">
             <div class="phase-top">
               <div class="phase-pill"><span class="phase-no">1</span>Pre-Design</div>
             </div>
@@ -147,7 +165,7 @@
         </li>
 
         <li class="phase" style="--i:1">
-          <div class="phase-card">
+          <div class="phase-card" data-phase="02">
             <div class="phase-top">
               <div class="phase-pill"><span class="phase-no">2</span>Design</div>
             </div>
@@ -179,7 +197,7 @@
         </li>
 
         <li class="phase" style="--i:2">
-          <div class="phase-card">
+          <div class="phase-card" data-phase="03">
             <div class="phase-top">
               <div class="phase-pill"><span class="phase-no">3</span>Planning</div>
             </div>
@@ -207,7 +225,7 @@
         </li>
 
         <li class="phase" style="--i:3">
-          <div class="phase-card">
+          <div class="phase-card" data-phase="04">
             <div class="phase-top">
               <div class="phase-pill"><span class="phase-no">4</span>Execution</div>
             </div>
@@ -248,32 +266,68 @@
     </div>
     <div class="glass-grid container">
       <div class="glass-card" style="--i:0">
-        <div class="glass-icon">💯</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </div>
         <h4>Transparent Pricing</h4>
         <p>Detailed, itemized quotations with no hidden costs.</p>
       </div>
       <div class="glass-card" style="--i:1">
-        <div class="glass-icon">🔒</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
         <h4>Money Safety</h4>
         <p>Payments aligned to verified milestones and quality checks.</p>
       </div>
       <div class="glass-card" style="--i:2">
-        <div class="glass-icon">🛡️</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
         <h4>10-Year Warranty</h4>
         <p>Built-to-last construction with documented coverage.</p>
       </div>
       <div class="glass-card" style="--i:3">
-        <div class="glass-icon">✅</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
         <h4>Verified Contractors</h4>
         <p>Multi-step vetting for safety, quality, and execution.</p>
       </div>
       <div class="glass-card" style="--i:4">
-        <div class="glass-icon">📅</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </div>
         <h4>Timeline Guarantee</h4>
         <p>Clear schedule tracking — on-time handover focus.</p>
       </div>
       <div class="glass-card" style="--i:5">
-        <div class="glass-icon">📲</div>
+        <div class="glass-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+        </div>
         <h4>Live Progress Tracking</h4>
         <p>Daily updates, photos, reports, and status transparency.</p>
       </div>
@@ -287,146 +341,237 @@
       <p class="section-subtitle">Real experiences from families who built their dream homes with SB Infra.</p>
     </div>
 
-    <div class="testimonials-scroll container">
-      <!-- Card 1 -->
-      <div class="testimonial-card">
-        <div class="card-image-wrapper">
-          <img src="assets/images/testimonial_rajesh.png" alt="Rajesh Kumar" class="card-img"
-            onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Rajesh'">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-details">
-          <div class="card-badges">
-            <span class="badge badge-premium">Premium</span>
-            <span class="badge badge-size">G+2</span>
-          </div>
-          <div class="card-text">
-            <h3 class="client-name">Rajesh Kumar</h3>
-            <div class="client-location">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Bangalore
+    <div class="carousel-container" data-carousel>
+      <div class="carousel-track">
+        <!-- Card 1 -->
+        <div class="testimonial-slide" data-slide="0">
+          <div class="testimonial-card">
+            <div class="card-image-wrapper">
+              <img src="assets/images/client-rajesh.png" alt="Rajesh Kumar" class="card-img"
+                onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Rajesh'">
+              <div class="card-overlay"></div>
             </div>
-            <p class="client-review">"The transparency was unmatched. Seeing daily reports and photos made us feel
-              completely in control despite being miles away."</p>
+            <div class="card-details">
+              <div class="card-badges">
+                <span class="badge badge-premium">Premium</span>
+                <span class="badge badge-size">G+2</span>
+              </div>
+              <div class="card-text">
+                <h3 class="client-name">Rajesh Kumar</h3>
+                <div class="client-location">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Bangalore
+                </div>
+                <p class="client-review">"The transparency was unmatched. Seeing daily reports and photos made us feel
+                  completely in control despite being miles away."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testimonial-slide" data-slide="1">
+          <div class="testimonial-card">
+            <div class="card-image-wrapper">
+              <img src="assets/images/client-priya.png" alt="Priya Sharma" class="card-img"
+                onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Priya'">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-details">
+              <div class="card-badges">
+                <span class="badge badge-classic">Classic</span>
+                <span class="badge badge-size">G+1</span>
+              </div>
+              <div class="card-text">
+                <h3 class="client-name">Priya Sharma</h3>
+                <div class="client-location">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Chennai
+                </div>
+                <p class="client-review">"Delivered exactly on time. The project manager was always available to answer
+                  our
+                  questions. A truly stress-free experience."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testimonial-slide" data-slide="2">
+          <div class="testimonial-card">
+            <div class="card-image-wrapper">
+              <img src="assets/images/client-anil.png" alt="Anil Patel" class="card-img"
+                onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Anil'">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-details">
+              <div class="card-badges">
+                <span class="badge badge-royal">Royal</span>
+                <span class="badge badge-size">Villa</span>
+              </div>
+              <div class="card-text">
+                <h3 class="client-name">Anil Patel</h3>
+                <div class="client-location">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Hyderabad
+                </div>
+                <p class="client-review">"Premium materials and excellent finishing. The team’s attention to detail in
+                  the
+                  interiors was impressive. Highly recommended."</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="testimonial-card">
-        <div class="card-image-wrapper">
-          <img src="assets/images/testimonial_priya.png" alt="Priya Sharma" class="card-img"
-            onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Priya'">
-          <div class="card-overlay"></div>
+      <div class="carousel-nav">
+        <button class="nav-btn prev" data-prev aria-label="Previous Testimonial">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="nav-dots" data-dots>
+          <button class="dot-btn is-active" data-dot="0" aria-label="Go to slide 1"></button>
+          <button class="dot-btn" data-dot="1" aria-label="Go to slide 2"></button>
+          <button class="dot-btn" data-dot="2" aria-label="Go to slide 3"></button>
         </div>
-        <div class="card-details">
-          <div class="card-badges">
-            <span class="badge badge-classic">Classic</span>
-            <span class="badge badge-size">G+1</span>
-          </div>
-          <div class="card-text">
-            <h3 class="client-name">Priya Sharma</h3>
-            <div class="client-location">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Chennai
-            </div>
-            <p class="client-review">"Delivered exactly on time. The project manager was always available to answer our
-              questions. A truly stress-free experience."</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="testimonial-card">
-        <div class="card-image-wrapper">
-          <img src="assets/images/testimonial_anil.png" alt="Anil Patel" class="card-img"
-            onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Anil'">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-details">
-          <div class="card-badges">
-            <span class="badge badge-royal">Royal</span>
-            <span class="badge badge-size">Villa</span>
-          </div>
-          <div class="card-text">
-            <h3 class="client-name">Anil Patel</h3>
-            <div class="client-location">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Hyderabad
-            </div>
-            <p class="client-review">"Premium materials and excellent finishing. The team’s attention to detail in the
-              interiors was impressive. Highly recommended."</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4 (Extra for scroll) -->
-      <div class="testimonial-card">
-        <div class="card-image-wrapper">
-          <img src="assets/images/testimonial_sneha.png" alt="Sneha Reddy" class="card-img"
-            onerror="this.src='https://placehold.co/400x600/10131a/FFF?text=Sneha'">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-details">
-          <div class="card-badges">
-            <span class="badge badge-classic">Classic</span>
-            <span class="badge badge-size">G+2</span>
-          </div>
-          <div class="card-text">
-            <h3 class="client-name">Sneha Reddy</h3>
-            <div class="client-location">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Mumbai
-            </div>
-            <p class="client-review">"SB Infra made the complex approval process look easy. We moved in 2 months earlier
-              than expected!"</p>
-          </div>
-        </div>
+        <button class="nav-btn next" data-next aria-label="Next Testimonial">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="projects reveal" id="projects">
     <div class="section-header container">
-      <h2>Our Projects</h2>
-      <p>See our completed construction projects</p>
+      <p class="kicker">Portfolio</p>
+      <h2>Premier Construction Projects</h2>
+      <p class="section-subtitle">Diverse infrastructure and residential masterpieces delivered with precision.</p>
     </div>
-    <div class="projects-gallery container">
-      <div class="project-card">
-        <img src="assets/images/project1.png" alt="Construction Project 1" class="project-image">
-        <div class="project-overlay">
-          <h4>Modern Residential Complex</h4>
-          <p>Completed in 2024</p>
+    <div class="projects-grid container">
+      <!-- Project 1: Luxury Villa -->
+      <div class="project-card" data-category="residential" data-title="The Golden Crest Villa" data-sqft="4,500"
+        data-material="Italian Marble, Teak Wood, structural Steel" data-cost="₹3.5 Cr"
+        data-area="Whitefield, Bangalore" data-design="Contemporary Minimalist" data-image="assets/images/villa.png">
+        <div class="project-image-wrapper">
+          <img src="assets/images/villa.png" alt="Luxury Villa"
+            onerror="this.src='https://placehold.co/800x600/10131a/FFF?text=Luxury+Villa'">
+          <div class="project-badge">Residential</div>
+        </div>
+        <div class="project-info">
+          <h4>The Golden Crest Villa</h4>
+          <p>Luxury Living Space</p>
+          <button class="view-project-btn">Quick View</button>
         </div>
       </div>
-      <div class="project-card">
-        <img src="assets/images/project2.png" alt="Construction Project 2" class="project-image">
-        <div class="project-overlay">
-          <h4>Luxury Villa Project</h4>
-          <p>Completed in 2024</p>
+
+      <!-- Project 2: Commercial Office -->
+      <div class="project-card" data-category="commercial" data-title="Neo-Heights Business Park" data-sqft="1,20,000"
+        data-material="Glass Facade, Reinforced Concrete" data-cost="₹45 Cr" data-area="Hitech City, Hyderabad"
+        data-design="Hi-Tech Modern" data-image="assets/images/officecomplex.png">
+        <div class="project-image-wrapper">
+          <img src="assets/images/officecomplex.png" alt="Commercial Office"
+            onerror="this.src='https://placehold.co/800x600/10131a/FFF?text=Office+Complex'">
+          <div class="project-badge">Commercial</div>
+        </div>
+        <div class="project-info">
+          <h4>Neo-Heights Business Park</h4>
+          <p>State-of-the-art Office Space</p>
+          <button class="view-project-btn">Quick View</button>
+        </div>
+      </div>
+
+      <!-- Project 3: Industrial -->
+      <div class="project-card" data-category="industrial" data-title="LogiCenter Smart Hub" data-sqft="2,50,000"
+        data-material="PEB Structure, High-Strength Floor" data-cost="₹18 Cr" data-area="Sriperumbudur, Chennai"
+        data-design="Industrial Efficiency" data-image="assets/images/industrialhub.png">
+        <div class="project-image-wrapper">
+          <img src="assets/images/industrialhub.png" alt="Industrial Hub"
+            onerror="this.src='https://placehold.co/800x600/10131a/FFF?text=Industrial+Hub'">
+          <div class="project-badge">Industrial</div>
+        </div>
+        <div class="project-info">
+          <h4>LogiCenter Smart Hub</h4>
+          <p>Automated Logistics Center</p>
+          <button class="view-project-btn">Quick View</button>
+        </div>
+      </div>
+
+      <!-- Project 4: Infrastructure -->
+      <div class="project-card" data-category="infrastructure" data-title="City Link Flyover" data-sqft="1.2 km Span"
+        data-material="Post-Tensioned Concrete, M60 Concrete" data-cost="₹120 Cr" data-area="OMR, Chennai"
+        data-design="Civil Infrastructure" data-image="assets/images/flyovers.jpg">
+        <div class="project-image-wrapper">
+          <img src="assets/images/flyovers.jpg" alt="Infrastructure Project"
+            onerror="this.src='https://placehold.co/800x600/10131a/FFF?text=Infrastructure'">
+          <div class="project-badge">Infrastructure</div>
+        </div>
+        <div class="project-info">
+          <h4>City Link Flyover</h4>
+          <p>Urban Connectivity Project</p>
+          <button class="view-project-btn">Quick View</button>
         </div>
       </div>
     </div>
     <div class="projects-cta container">
-      <button class="btn-secondary" data-scrollto="#consultation">Get a Quote</button>
+      <button class="btn-secondary" data-scrollto="#consultation">Get Exclusive Quote</button>
     </div>
   </section>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="project-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalImg" src="" alt="Project Image">
+        </div>
+        <div class="modal-details">
+          <h2 id="modalTitle">Project Title</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Built-Up Area</span>
+              <span class="detail-value" id="modalSqft"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Location</span>
+              <span class="detail-value" id="modalArea"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Key Materials</span>
+              <span class="detail-value" id="modalMaterial"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Project Cost</span>
+              <span class="detail-value" id="modalCost"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Design Style</span>
+              <span class="detail-value" id="modalDesign"></span>
+            </div>
+          </div>
+          <button class="btn-primary" data-scrollto="#consultation" onclick="closeProjectModal()">Interested in similar
+            build?</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <section class="packages reveal" id="packages">
     <div class="section-header container">
@@ -437,19 +582,19 @@
     <div class="packages-grid container">
       <div class="package-card">
         <h3>Basic</h3>
-        <div class="package-price">Starting at ₹1,200/sqft</div>
+        <div class="package-price">Starting at <span>₹1,200</span> /sqft</div>
         <ul class="package-features">
           <li>Standard quality materials</li>
           <li>Basic design options</li>
           <li>Project tracking</li>
           <li>1 year warranty</li>
         </ul>
-        <button>Get Quote</button>
+        <button data-scrollto="#consultation">Get Quote</button>
       </div>
       <div class="package-card featured">
         <div class="popular-badge">Most Popular</div>
         <h3>Classic</h3>
-        <div class="package-price">Starting at ₹1,500/sqft</div>
+        <div class="package-price">Starting at <span>₹1,500</span> /sqft</div>
         <ul class="package-features">
           <li>Premium quality materials</li>
           <li>Custom design options</li>
@@ -457,11 +602,11 @@
           <li>5 year warranty</li>
           <li>Dedicated project manager</li>
         </ul>
-        <button>Get Quote</button>
+        <button data-scrollto="#consultation">Get Quote</button>
       </div>
       <div class="package-card">
         <h3>Premium</h3>
-        <div class="package-price">Starting at ₹1,800/sqft</div>
+        <div class="package-price">Starting at <span>₹1,800</span> /sqft</div>
         <ul class="package-features">
           <li>High-end materials</li>
           <li>Premium design options</li>
@@ -469,11 +614,11 @@
           <li>7 year warranty</li>
           <li>VIP support</li>
         </ul>
-        <button>Get Quote</button>
+        <button data-scrollto="#consultation">Get Quote</button>
       </div>
       <div class="package-card">
         <h3>Royal</h3>
-        <div class="package-price">Starting at ₹2,200/sqft</div>
+        <div class="package-price">Starting at <span>₹2,200</span> /sqft</div>
         <ul class="package-features">
           <li>Luxury materials</li>
           <li>Bespoke design</li>
@@ -481,7 +626,7 @@
           <li>10 year warranty</li>
           <li>White-glove service</li>
         </ul>
-        <button>Get Quote</button>
+        <button data-scrollto="#consultation">Get Quote</button>
       </div>
     </div>
   </section>
@@ -501,6 +646,15 @@
     </div>
     <form class="consultation-form" id="bottomForm">
       <h3>Connect with Trusted Home Builders</h3>
+      <div class="form-group">
+        <input type="text" placeholder="Full Name*" required>
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Email Address*" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" placeholder="Phone Number*" required>
+      </div>
       <div class="form-group">
         <select required>
           <option value="">Select City</option>
@@ -528,7 +682,7 @@
     </form>
   </section>
 
-  <footer>
+  <footer class="reveal">
     <div class="footer-content">
       <div class="footer-section">
         <h4>SB Infra Projects</h4>

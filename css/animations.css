@@ -1,18 +1,19 @@
 /* Premium fade-in on scroll */
-.reveal{
+.reveal {
   opacity: 0;
   transform: translateY(18px);
   filter: blur(6px);
   transition: opacity 800ms ease, transform 800ms ease, filter 800ms ease;
 }
-.reveal.active{
+
+.reveal.active {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
 }
 
 /* Subtle stagger when elements provide --i */
-.reveal.active [style*="--i"]{
+.reveal.active [style*="--i"] {
   transition-delay: calc(var(--i) * 90ms);
 }
 
@@ -21,53 +22,270 @@
 .stat-card,
 .project-card,
 .package-card,
-.step-card{
+.step-card {
   will-change: transform;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover,
+.stat-card:hover,
+.project-card:hover,
+.package-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  animation: cardGlow 2s ease-in-out infinite;
 }
 
 /* Floating CTA micro motion */
 .nav-cta,
-.btn-primary{
+.btn-primary {
   animation: floatCta 4.4s ease-in-out infinite;
 }
-@keyframes floatCta{
-  0%,100%{ transform: translateY(0); }
-  50%{ transform: translateY(-2px); }
+
+@keyframes floatCta {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Bounce effect for buttons on hover */
+.btn-primary:hover,
+.btn-secondary:hover,
+.nav-cta:hover {
+  animation: bounceButton 0.6s ease;
+}
+
+@keyframes bounceButton {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-6px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+
+  75% {
+    transform: translateY(-5px);
+  }
 }
 
 /* timeline icon pop as line draws */
-.process.active .timeline-steps .step-card{
+.process.active .timeline-steps .step-card {
   animation: fadeUp 700ms ease forwards;
   animation-delay: calc(var(--i) * 120ms);
   opacity: 0;
   transform: translateY(12px);
 }
-@keyframes fadeUp{
-  to{ opacity:1; transform: translateY(0); }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale up animation */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Glow pulse for cards */
+@keyframes cardGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 20px rgba(244, 196, 48, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 8px 40px rgba(244, 196, 48, 0.3);
+  }
 }
 
 /* Morphing blobs + glow overlays */
-@keyframes morphBlob{
-  0%   { border-radius: 42% 58% 56% 44% / 44% 44% 56% 56%; transform: translate3d(0,0,0) rotate(0deg) scale(1); }
-  33%  { border-radius: 58% 42% 40% 60% / 54% 38% 62% 46%; transform: translate3d(10px,-8px,0) rotate(6deg) scale(1.04); }
-  66%  { border-radius: 46% 54% 62% 38% / 40% 60% 40% 60%; transform: translate3d(-10px,6px,0) rotate(-6deg) scale(0.98); }
-  100% { border-radius: 42% 58% 56% 44% / 44% 44% 56% 56%; transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+@keyframes morphBlob {
+  0% {
+    border-radius: 42% 58% 56% 44% / 44% 44% 56% 56%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+
+  33% {
+    border-radius: 58% 42% 40% 60% / 54% 38% 62% 46%;
+    transform: translate3d(10px, -8px, 0) rotate(6deg) scale(1.04);
+  }
+
+  66% {
+    border-radius: 46% 54% 62% 38% / 40% 60% 40% 60%;
+    transform: translate3d(-10px, 6px, 0) rotate(-6deg) scale(0.98);
+  }
+
+  100% {
+    border-radius: 42% 58% 56% 44% / 44% 44% 56% 56%;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
 }
 
-@keyframes gradientShift{
-  0%{ background-position: 0% 50%; }
-  50%{ background-position: 100% 50%; }
-  100%{ background-position: 0% 50%; }
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
-@keyframes softPulse{
-  0%,100%{ opacity: .25; transform: translate3d(0,0,0) scale(1); }
-  50%{ opacity: .45; transform: translate3d(0,0,0) scale(1.04); }
+@keyframes softPulse {
+
+  0%,
+  100% {
+    opacity: .25;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    opacity: .45;
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
 }
 
-@keyframes shimmerSweep{
-  0%{ transform: translateX(-120%) rotate(10deg); opacity: 0; }
-  15%{ opacity: .28; }
-  55%{ opacity: .18; }
-  100%{ transform: translateX(120%) rotate(10deg); opacity: 0; }
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) rotate(10deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .28;
+  }
+
+  55% {
+    opacity: .18;
+  }
+
+  100% {
+    transform: translateX(120%) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* Rotate animation for icons */
+@keyframes rotateIcon {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shake animation for attention */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-4px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Line draw animation for roadmap */
+@keyframes lineDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  10%,
+  30% {
+    transform: scale(1.1);
+  }
+
+  20%,
+  40% {
+    transform: scale(1.05);
+  }
 }
